@@ -194,18 +194,6 @@ const PRODUCTS = [
     description: "Cera de soja, flor esculpida e tampa de madeira. 40 horas de queima.",
   },
   {
-    id: "prod-vela-320",
-    spec: "320 g · pavio de madeira",
-    imageAlt: "Vela aromática grande em pote de vidro",
-    name: "Vela Aromática 320g",
-    category: "Vela",
-    group: "velas",
-    price: 5000,
-    image: "assets/images/vela-320.webp",
-    badge: null,
-    description: "Pote grande com pavio de madeira. Para salas amplas e noites longas.",
-  },
-  {
     id: "prod-vela-escultural",
     spec: "Flor esculpida à mão",
     imageAlt: "Vela com flor de cera esculpida à mão",
@@ -304,7 +292,7 @@ const GROUPS = {
   velas: {
     label: "Velas",
     heading: "Velas do ateliê",
-    ids: ["prod-vela-180", "prod-vela-escultural", "prod-vela-vinho", "prod-vela-nossa-senhora", "prod-vela-320"],
+    ids: ["prod-vela-180", "prod-vela-escultural", "prod-vela-vinho", "prod-vela-nossa-senhora"],
   },
   difusores: {
     label: "Difusores",
@@ -339,7 +327,7 @@ const OCCASIONS = {
   casa: {
     label: "Para a casa toda",
     heading: "Para a casa toda",
-    ids: ["prod-difusor-250", "prod-home-spray-200", "prod-vela-320"],
+    ids: ["prod-difusor-250", "prod-home-spray-200"],
   },
 };
 
