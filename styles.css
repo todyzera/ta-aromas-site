@@ -3481,3 +3481,16 @@ blockquote {
     aspect-ratio: 4 / 5;
   }
 }
+
+/* Preços por tamanho do copo e tamanho único da Vela Nossa Senhora. */
+.product-price {
+  text-align: right;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.kit-size-option.is-fixed {
+  cursor: default;
+  border-color: var(--espresso);
+  background: rgba(176, 123, 82, 0.12);
+}

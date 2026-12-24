@@ -164,16 +164,22 @@ const SCENTS = [
 
 const SCENT_NAMES = SCENTS.map((scent) => scent.name);
 
+/* Velas aromáticas: dois tamanhos medidos pelo copo. */
+const CANDLE_SIZES = [
+  { id: "150ml", label: "Copo de 150 ml", price: 3000 },
+  { id: "265ml", label: "Copo de 265 ml", price: 4000 },
+];
+
 /* Kit Celebração: 3 itens (vela + home spray + difusor) ou 2 à escolha,
    com aroma escolhido separadamente para cada item. */
 const KIT_CELEBRACAO = {
   id: "prod-kit-natal",
     spec: "Monte com 3 ou 2 itens",
     imageAlt: "Kit Celebração em saquinho de organza ao lado de sacola de presente",
-  priceFull: 9900,
-  priceDuo: 6900,
+  priceFull: 8900,
+  priceDuo: 5900,
   items: {
-    vela: { label: "Vela Aromática 180g", scentLabel: "Aroma da vela" },
+    vela: { label: "Vela Aromática no copo de 265 ml", scentLabel: "Aroma da vela" },
     "home-spray": { label: "Home Spray 200ml", scentLabel: "Aroma do home spray" },
     difusor: { label: "Difusor de Varetas 250ml", scentLabel: "Aroma do difusor" },
   },
@@ -183,51 +189,55 @@ const KIT_CELEBRACAO = {
 const PRODUCTS = [
   {
     id: "prod-vela-180",
-    spec: "180 g · 40 h de queima",
+    spec: "Cera de coco cremosa · copos de 150 ml e 265 ml",
     imageAlt: "Vela Chá Branco com flor de cera e tampa de madeira",
-    name: "Vela Aromática 180g",
+    name: "Vela Aromática",
     category: "Vela",
     group: "velas",
-    price: 5000,
+    price: 3000,
+    sizes: CANDLE_SIZES,
     image: "assets/images/vela-cha-branco.webp",
     badge: "Mais vendida",
-    description: "Cera de soja, flor esculpida e tampa de madeira. 40 horas de queima.",
+    description: "Cera de coco cremosa, flor esculpida e tampa de madeira. Escolha o copo de 150 ml ou de 265 ml.",
   },
   {
     id: "prod-vela-escultural",
-    spec: "Flor esculpida à mão",
+    spec: "Cera de coco cremosa · copos de 150 ml e 265 ml",
     imageAlt: "Vela com flor de cera esculpida à mão",
     name: "Vela Escultural Flor",
     category: "Vela",
     group: "velas",
-    price: 5000,
+    price: 3000,
+    sizes: CANDLE_SIZES,
     image: "assets/images/vela-escultural.webp",
     badge: "Feita à mão",
-    description: "Flor de cera esculpida à mão. Vira peça de decoração quando apagada.",
+    description: "Flor de cera de coco cremosa esculpida à mão. Escolha o copo de 150 ml ou de 265 ml.",
   },
   {
     id: "prod-vela-nossa-senhora",
-    spec: "Gel · imagem de Nossa Senhora",
-    imageAlt: "Vela de gel Nossa Senhora Aparecida com flocos dourados e tampa dourada",
-    name: "Vela Devocional",
+    spec: "Cristal gel · somente no copo de 265 ml",
+    imageAlt: "Vela de cristal gel Nossa Senhora Aparecida com flocos dourados e tampa dourada",
+    name: "Vela Nossa Senhora",
     category: "Vela",
     group: "velas",
-    price: 6500,
+    price: 5000,
+    fixedSize: { id: "265ml", label: "Copo de 265 ml", price: 5000 },
     image: "assets/images/vela-nossa-senhora.webp",
     badge: null,
-    description: "Vela de gel com imagem de Nossa Senhora e glitter dourado.",
+    description: "Cera cristal gel com imagem de Nossa Senhora e glitter dourado. Feita somente no copo de 265 ml.",
   },
   {
     id: "prod-vela-vinho",
-    spec: "Pavio de madeira",
+    spec: "Cera de coco cremosa · copos de 150 ml e 265 ml",
     imageAlt: "Vela cor de vinho com rosa de cera esculpida",
     name: "Vela Vinho",
     category: "Vela",
     group: "velas",
-    price: 5000,
+    price: 3000,
+    sizes: CANDLE_SIZES,
     image: "assets/images/vela-vinho.webp",
     badge: "Edição limitada",
-    description: "Cera cor de vinho em pote de vidro, com pavio de madeira.",
+    description: "Cera de coco cremosa cor de vinho em copo de vidro, com pavio de madeira. Tamanhos de 150 ml ou 265 ml.",
   },
   {
     id: "prod-difusor-250",
@@ -255,14 +265,14 @@ const PRODUCTS = [
   },
   {
     id: "prod-kit-cha-branco",
-    spec: "Vela 180 g + sacola e cartão",
+    spec: "Vela no copo de 265 ml + sacola e cartão",
     name: "Kit Presente Chá Branco",
     category: "Kit",
     group: "kits",
-    price: 6900,
+    price: 5500,
     image: "assets/images/kit-presente-cha-branco.webp",
     badge: "Pronto para presentear",
-    description: "Vela 180g, sacola, laço e cartão escrito à mão.",
+    description: "Vela aromática no copo de 265 ml, sacola, laço e cartão escrito à mão.",
   },
   {
     id: "prod-kit-mini",
@@ -270,7 +280,7 @@ const PRODUCTS = [
     name: "Kit Mini Aromas",
     category: "Kit",
     group: "kits",
-    price: 5900,
+    price: 4500,
     image: "assets/images/kit-mini-aromas.webp",
     badge: null,
     description: "Mini vela e mini difusor em saquinho de organza.",
@@ -280,11 +290,11 @@ const PRODUCTS = [
     name: "Kit Celebração",
     category: "Kit",
     group: "kits",
-    price: 9900,
+    price: 8900,
     image: "assets/images/kit-celebracao.webp",
     badge: "Monte do seu jeito",
     description:
-      "Vela, home spray e difusor em sacola de presente. Escolha 3 ou 2 itens e o aroma de cada um.",
+      "Vela no copo de 265 ml, home spray e difusor em sacola de presente. Escolha 3 ou 2 itens e o aroma de cada um.",
   },
 ];
 
@@ -327,7 +337,7 @@ const OCCASIONS = {
   casa: {
     label: "Para a casa toda",
     heading: "Para a casa toda",
-    ids: ["prod-difusor-250", "prod-home-spray-200"],
+    ids: ["prod-difusor-250", "prod-home-spray-200", "prod-vela-180"],
   },
 };
 
@@ -341,6 +351,9 @@ const productCount = document.querySelector("#product-count");
 const showAllButton = document.querySelector("[data-show-all]");
 const dialog = document.querySelector("#order-dialog");
 const scentFieldset = document.querySelector("#scent-fieldset");
+const sizeFieldset = document.querySelector("#size-fieldset");
+const sizeGrid = document.querySelector("#size-grid");
+const sizeLegend = document.querySelector("#size-legend");
 const scentGrid = document.querySelector("#scent-grid");
 const kitBuilder = document.querySelector("#kit-builder");
 const kitSizeGrid = document.querySelector("#kit-size-grid");
@@ -359,6 +372,7 @@ let showAll = false;
 let activeProduct = null;
 let quantity = 1;
 let selectedScent = SCENT_NAMES[0];
+let selectedSize = null;
 let kitSize = 3;
 let kitItems = [...KIT_CELEBRACAO.order];
 let kitScentsByItem = {};
@@ -558,7 +572,13 @@ function productCard(product) {
   title.append(name, meta);
   const price = document.createElement("p");
   price.className = "product-price";
-  price.textContent = brl.format(product.price / 100);
+  if (product.sizes) {
+    price.innerHTML = product.sizes
+      .map((size) => `${size.label.replace("Copo de ", "")} · ${brl.format(size.price / 100)}`)
+      .join("<br>");
+  } else {
+    price.textContent = brl.format(product.price / 100);
+  }
   info.append(title, price);
 
   const description = document.createElement("p");
@@ -572,12 +592,12 @@ function productCard(product) {
     title.append(spec);
   }
 
-  /* Economia do Kit Celebração calculada dos preços avulsos já existentes
-     no catálogo (vela 180g + home spray + difusor). Sem preço inventado. */
+  /* Economia do Kit Celebração com os preços atuais: vela no copo de
+     265 ml (R$ 40) + home spray (R$ 35) + difusor (R$ 30) = R$ 105. */
   let kitSaving = null;
   if (product.id === KIT_CELEBRACAO.id) {
     const separate =
-      byId.get("prod-vela-180").price +
+      CANDLE_SIZES.find((size) => size.id === "265ml").price +
       byId.get("prod-home-spray-200").price +
       byId.get("prod-difusor-250").price;
     kitSaving = document.createElement("p");
@@ -724,7 +744,46 @@ function kitPrice() {
 }
 
 function activePrice() {
-  return isKit() ? kitPrice() : activeProduct.price;
+  if (isKit()) return kitPrice();
+  return selectedSize ? selectedSize.price : activeProduct.price;
+}
+
+function productSizes(product) {
+  if (!product || product.id === KIT_CELEBRACAO.id) return [];
+  if (product.sizes) return product.sizes;
+  if (product.fixedSize) return [product.fixedSize];
+  return [];
+}
+
+function renderSizeGrid() {
+  const sizes = productSizes(activeProduct);
+  if (!sizeFieldset || !sizeGrid) return;
+  sizeFieldset.hidden = sizes.length === 0;
+  if (!sizes.length) return;
+  const fixed = Boolean(activeProduct.fixedSize);
+  if (sizeLegend) {
+    sizeLegend.textContent = fixed ? "Tamanho único" : "Escolha o tamanho do copo";
+  }
+  sizeGrid.replaceChildren(
+    ...sizes.map((size) => {
+      const label = document.createElement("label");
+      label.className = fixed ? "kit-size-option is-fixed" : "kit-size-option";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "product-size";
+      input.value = size.id;
+      input.checked = selectedSize && selectedSize.id === size.id;
+      input.disabled = fixed;
+      const title = document.createElement("strong");
+      title.textContent = size.label;
+      const detail = document.createElement("span");
+      detail.textContent = fixed
+        ? `${brl.format(size.price / 100)} · tamanho único`
+        : brl.format(size.price / 100);
+      label.append(input, title, detail);
+      return label;
+    }),
+  );
 }
 
 function activeKitItems() {
@@ -737,7 +796,11 @@ function kitIncomplete() {
 
 function updateDialogPrice() {
   if (!activeProduct) return;
-  const suffix = isKit() ? ` · ${kitSize} itens` : "";
+  const suffix = isKit()
+    ? ` · ${kitSize} itens`
+    : selectedSize
+      ? ` · ${selectedSize.label.toLowerCase()}`
+      : "";
   dialogPrice.textContent = `${brl.format(activePrice() / 100)}${suffix}`;
 }
 
@@ -781,7 +844,8 @@ function updateSubmitLink() {
       lines.push(`   · ${item.label}: aroma ${kitScentsByItem[key]}`);
     });
   } else {
-    lines.push(`• ${quantity}× ${activeProduct.name}: ${brl.format(activePrice() / 100)} cada`);
+    const sizeText = selectedSize ? ` (${selectedSize.label.toLowerCase()})` : "";
+    lines.push(`• ${quantity}× ${activeProduct.name}${sizeText}: ${brl.format(activePrice() / 100)} cada`);
     lines.push(`Aroma: ${selectedScent}`);
   }
 
@@ -808,7 +872,7 @@ function updateSubmitLink() {
     "aria-label",
     isKit()
       ? `Enviar pedido de ${quantity} Kit Celebração com ${kitSize} itens, no WhatsApp`
-      : `Enviar pedido de ${quantity} ${activeProduct.name}, aroma ${selectedScent}, no WhatsApp`,
+      : `Enviar pedido de ${quantity} ${activeProduct.name}${selectedSize ? `, ${selectedSize.label.toLowerCase()}` : ""}, aroma ${selectedScent}, no WhatsApp`,
   );
 }
 
@@ -932,6 +996,7 @@ function openOrder(productId, presetScent = null) {
   const packagingInput = document.querySelector("#dialog-packaging");
   if (packagingInput) packagingInput.checked = true;
   selectedScent = presetScent && SCENT_NAMES.includes(presetScent) ? presetScent : SCENT_NAMES[0];
+  selectedSize = productSizes(product)[0] || null;
   qtyValue.textContent = "1";
 
   document.querySelector("#dialog-image").src = product.image;
@@ -948,10 +1013,12 @@ function openOrder(productId, presetScent = null) {
     );
     kitBuilder.hidden = false;
     scentFieldset.hidden = true;
+    if (sizeFieldset) sizeFieldset.hidden = true;
     buildKitBuilder();
   } else {
     kitBuilder.hidden = true;
     scentFieldset.hidden = false;
+    renderSizeGrid();
     renderScentGrid();
   }
 
@@ -1043,6 +1110,14 @@ showAllButton.addEventListener("click", () => {
 
 document.querySelectorAll("[data-occasion]").forEach((chip) => {
   chip.addEventListener("click", () => setOccasion(chip.dataset.occasion));
+});
+
+sizeGrid?.addEventListener("change", (event) => {
+  if (event.target.name !== "product-size" || !activeProduct) return;
+  selectedSize =
+    productSizes(activeProduct).find((size) => size.id === event.target.value) || selectedSize;
+  updateDialogPrice();
+  updateSubmitLink();
 });
 
 scentGrid.addEventListener("change", (event) => {
